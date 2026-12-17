@@ -1,0 +1,53 @@
+{
+    "mcp": {
+        "servers": {
+            "tabby-mcp": {
+                "type": "local",
+                "command": [
+                    "npx",
+                    "-y",
+                    "mcp-remote",
+                    "http://localhost:3001/sse",
+                    "--transport",
+                    "sse-only"
+                ],
+                "protocol": "legacy"
+            },
+            "mempalace": {
+                "type": "local",
+                "command": [
+                    "python",
+                    "-m",
+                    "mempalace.mcp_server"
+                ],
+                "protocol": "legacy"
+            },
+            "codegraph": {
+                "type": "local",
+                "command": [
+                    "codegraph",
+                    "serve",
+                    "--mcp",
+                    "--path",
+                    "."
+                ],
+                "protocol": "legacy"
+            },
+            "browse": {
+                "type": "local",
+                "command": [
+                    "/Users/alive/.local/bin/browse",
+                    "mcp"
+                ],
+                "cwd": "/Users/alive",
+                "pool": true,
+                "environment": {
+                    "OPENCODE_BROWSER_RUNTIME": "auto-update"
+                }
+            }
+        }
+    },
+    "experimental": {
+        "mcp_apps": true
+    }
+}

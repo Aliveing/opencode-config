@@ -1,0 +1,42 @@
+{
+    "mcp": {
+        "servers": {
+            "tabby-mcp": {
+                "type": "sse",
+                "url": "http://localhost:3001/sse"
+            },
+            "mempalace": {
+                "command": "python",
+                "args": [
+                    "-m",
+                    "mempalace.mcp_server"
+                ]
+            },
+            "codegraph": {
+                "type": "stdio",
+                "command": "codegraph",
+                "args": [
+                    "serve",
+                    "--mcp",
+                    "--path",
+                    "${workspaceFolder}"
+                ]
+            },
+            "browse": {
+                "type": "local",
+                "command": [
+                    "/Users/alive/.local/bin/browse",
+                    "mcp"
+                ],
+                "cwd": "/Users/alive",
+                "pool": true,
+                "environment": {
+                    "OPENCODE_BROWSER_RUNTIME": "auto-update"
+                }
+            }
+        }
+    },
+    "experimental": {
+        "mcp_apps": true
+    }
+}
