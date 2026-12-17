@@ -45,6 +45,10 @@
                     "OPENCODE_BROWSER_RUNTIME": "auto-update"
                 }
             }
+        },
+        "posthog": {
+          "type": "remote",
+          "url": "https://mcp.posthog.com/mcp"
         }
     },
     "experimental": {
